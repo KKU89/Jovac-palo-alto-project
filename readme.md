@@ -1,105 +1,66 @@
-# RIP Routing Protocol Configuration – Palo Alto Firewall & R1 Router
+# PROJECT-9: Configure RIP Protocol on Palo Alto and R1
 
-Configuration and verification of the RIP (Routing Information Protocol) dynamic routing protocol between a **Palo Alto VM-Series Firewall** and an **R1 Router**, implemented in a virtual networking lab.
+## Project Title
 
-## Overview
+**Configuration of RIPv2 on Palo Alto Firewall and Cisco R1 to Advertise the 11.11.11.0/24 Network**
 
-This project demonstrates how a Palo Alto Firewall can dynamically learn routes from a neighboring router using RIP, instead of relying on manually configured static routes. R1 advertises the network containing `11.11.11.11`, and the Palo Alto Firewall learns this route through its Virtual Router.
+---
 
-## Domain
+## Project Overview
 
-Network Security / Routing / Firewall Administration
+This project demonstrates the configuration and verification of the Routing Information Protocol version 2 (RIPv2) between a Palo Alto Firewall and a Cisco R1 router in a virtual networking laboratory.
 
-## Tech Stack / Platform
+The main objective is to configure RIP on both devices and ensure that Cisco R1 advertises its Loopback network, `11.11.11.0/24`, to the Palo Alto Firewall.
 
-- **Lab Platform:** EVE-NG / PNETLab
-- **Virtualization:** VMware
-- **Firewall:** Palo Alto VM-Series (PAN-OS 10.1.0)
-- **Router:** Cisco R1 (IOL)
-- **Routing Protocol:** RIP
-- **Remote Access:** PuTTY / SSH
+The Palo Alto Firewall learns the route dynamically through RIP using Cisco R1 as the next-hop router.
 
-## Network Architecture
+The complete project is implemented using:
 
-```
-                 RIP Advertisement
-R1 Router  ───────────────────────────►  Palo Alto Firewall
-    │                                          │
-    │ Advertises                               │ Learns
-    ▼                                          ▼
-11.11.11.11                          Route to 11.11.11.11
-```
+- VMware Workstation
+- PNETLab
+- Palo Alto VM-Series Firewall
+- Cisco R1 Router
+- PAN-OS CLI
+- Cisco IOS CLI
 
-## Key Configuration Details
+---
 
-| Item | Value |
-|---|---|
-| Palo Alto Virtual Router | `default` |
-| RIP Interface | `ethernet1/1` |
-| RIP Status | Enabled |
-| RIP Peer Count | 1 |
-| Required Advertisement | Network containing `11.11.11.11` |
-| Palo Alto Management IP | `172.16.16.99` |
-| PNETLab Server IP | `192.168.48.128` |
-| Gateway | `192.168.48.2` |
+## Project Objective
 
-## Setup Steps
+The main objective of this project is:
 
-1. Deploy PNETLab/EVE-NG inside VMware and verify gateway/internet connectivity.
-2. Install the Palo Alto VM-Series image (`virtioa.qcow2`) into the QEMU addons directory.
-3. Load required Cisco IOL images and configure the license file.
-4. Fix image/directory permissions using the PNETLab wrapper script.
-5. Build the topology by connecting R1 and Palo Alto.
-6. Configure the Palo Alto management interface.
-7. Create a Virtual Router on Palo Alto and enable RIP on `ethernet1/1`.
-8. Configure RIP on R1 and advertise the network containing `11.11.11.11`.
-9. Verify the RIP peer relationship and confirm the route appears in Palo Alto's routing table.
-10. Test connectivity to `11.11.11.11`.
+> To configure RIPv2 on Palo Alto Firewall and Cisco R1 and verify that Cisco R1 advertises the `11.11.11.0/24` network to Palo Alto Firewall through the `192.168.10.0/24` network.
 
-## Verification
+The project also aims to:
 
-- RIP peer established (Peer Count: 1)
-- Route to the network containing `11.11.11.11` learned dynamically on Palo Alto
-- Successful connectivity test to the advertised network
+1. Understand the concept of dynamic routing.
+2. Understand the working of RIPv2.
+3. Configure IP addresses on Palo Alto and Cisco R1.
+4. Configure a Loopback interface on Cisco R1.
+5. Enable RIP on Cisco R1.
+6. Enable RIP on Palo Alto Firewall.
+7. Advertise the Loopback network from Cisco R1.
+8. Verify the RIP route on Palo Alto.
+9. Test connectivity between Palo Alto and Cisco R1.
+10. Verify end-to-end connectivity to `11.11.11.11`.
 
-## Troubleshooting Checklist
+---
 
-- Confirm correct Palo Alto CLI mode (operational `>` vs configuration `#`)
-- Verify management interface IP, gateway, and access method
-- Check RIP is enabled on the correct interface on both devices
-- Confirm connectivity between R1 and Palo Alto
-- Validate RIP peer and route advertisement chain end-to-end
+## Network Topology
 
-## Advantages of RIP
+```text
+                         LAN ZONE
+       192.168.10.0/24 Transit Network
 
-- Simple to configure and understand
-- Suitable for small networks and lab environments
-- Reduces manual static route configuration
-
-## Limitations
-
-- Hop-count based metric with a limited maximum hop count
-- Slower convergence compared to OSPF/BGP
-- Not suitable for large, complex networks
-
-## Future Scope
-
-- OSPF and BGP configuration
-- Route redistribution
-- Multiple routers/routing domains
-- ECMP and advanced routing policies
-- IPv6 / OSPFv3 routing
-- High Availability
-
-## Learning Outcomes
-
-- Practical understanding of static vs. dynamic routing
-- Hands-on experience with Palo Alto Virtual Routers and RIP configuration
-- Experience with EVE-NG/PNETLab virtual lab environments
-- Route verification and network troubleshooting skills
-
-## References
-
-- Palo Alto Networks – PAN-OS, Virtual Router, and RIP Documentation
-- Cisco Networking Documentation – RIP
-- EVE-NG/PNETLab Documentation
++------------------+                         +-----------------------+
+|                  |                         |                       |
+|  Palo Alto       |                         |       Cisco R1        |
+|  Firewall        |                         |                       |
+|                  |                         |                       |
+| Ethernet1/1      |-------------------------| Ethernet0/0           |
+| 192.168.10.1/24  |                         | 192.168.10.2/24       |
+|                  |                         |                       |
++------------------+                         | Loopback1             |
+                                             | 11.11.11.11           |
+                                             | 11.11.11.0/24         |
+                                             +-----------------------+
