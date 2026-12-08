@@ -44,7 +44,7 @@ The project also aims to:
 9. Test connectivity between Palo Alto and Cisco R1.
 10. Verify end-to-end connectivity to `11.11.11.11`.
 
----
+----
 
 ## Network Topology
 
